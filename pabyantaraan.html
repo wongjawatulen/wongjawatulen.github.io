@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pabyantaraan</title>
+  <style>
+@font-face { font-family: 'pabyantaraan';
+src:
+url('/Pabyantaraan-Regular.ttf') format('truetype');
+font-weight: normal;
+font-style: normal;
+}
+
+    .aksara-font {
+      font-family: 'pabyantaraan', sans-serif;
+      font-size: 24px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      min-height: 200px;
+      margin: 20px auto;
+      width: 80%;
+      max-width: 800px;
+      outline: none;
+      background-color: white;
+      line-height: 1.5;
+    }
+
+    h1 {
+      text-align: center;
+      font-family: sans-serif;
+      color: #333;
+    }
+
+    button, input{
+      display: block;
+      margin: 10px auto;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    label {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>pabyantaraan</h1>
+  <label for="font-size">Ukuran Fon: <span id="font-size-value">24px</span></label>
+  <input type="range" id="font-size" min="12" max="72" value="24">
+
+  <div id="editor" contenteditable="true" class="aksara-font"></div>
+  <button id="save-image">Simpan sebagai Gambar</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script>
+    const editor = document.getElementById('editor');
+    const fontSizeInput = document.getElementById('font-size');
+    const fontSizeValue = document.getElementById('font-size-value');
+
+    editor.innerText = localStorage.getItem('aksaraText') || '';
+
+    editor.addEventListener('input', () => {
+      localStorage.setItem('aksaraText', editor.innerText);
+    });
+
+    document.getElementById('save-image').addEventListener('click', () => {
+      html2canvas(editor, { scale: 3 }).then(canvas => {
+        const imageURL = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.href = imageURL;
+        link.download = 'pabyantaraan.png';
+        link.click();
+      });
+    });
+
+    fontSizeInput.addEventListener('input', (event) => {
+      const size = event.target.value;
+      editor.style.fontSize = `${size}px`;
+      fontSizeValue.textContent = `${size}px`;
+    });
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"b05c3f6b81eb4dc9bf7ab68626a16972","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
